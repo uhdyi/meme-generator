@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">🎭</span>
+                    Meme Generator
+                </h1>
+                <p class="header-subtitle">Create hilarious memes in seconds</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Image Selection Section -->
+            <section class="card image-selection-card">
+                <div class="card-header">
+                    <h2 class="card-title">Select Image</h2>
+                </div>
+                <div class="card-body">
+                    <div class="upload-wrapper">
+                        <label for="image-upload" class="upload-button">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">Upload Your Image</span>
+                            <span class="upload-hint">or choose a template below</span>
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*">
+                    </div>
+                    
+                    <div class="template-section">
+                        <h3 class="section-subtitle">Popular Templates</h3>
+                        <div id="template-gallery" class="template-gallery">
+                            <!-- Templates will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Canvas Area -->
+            <section class="card canvas-card">
+                <div class="card-header">
+                    <h2 class="card-title">Preview</h2>
+                </div>
+                <div class="card-body">
+                    <div class="canvas-wrapper">
+                        <canvas id="meme-canvas"></canvas>
+                        <div class="canvas-placeholder" id="canvas-placeholder">
+                            <div class="placeholder-content">
+                                <span class="placeholder-icon">🖼️</span>
+                                <p class="placeholder-text">Select an image or template to get started</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Controls Panel -->
+            <section class="card text-controls-card">
+                <div class="card-header">
+                    <h2 class="card-title">Add Text</h2>
+                </div>
+                <div class="card-body">
+                    <div class="text-input-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="text-input" placeholder="Type your meme text here..." class="text-input">
+                            <button id="add-text-btn" class="btn btn-primary">
+                                <span>Add Text</span>
+                            </button>
+                        </div>
+                        
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label for="font-size" class="control-label">
+                                    Font Size
+                                    <span class="control-value" id="font-size-value">40px</span>
+                                </label>
+                                <input type="range" id="font-size" min="20" max="100" value="40" class="slider">
+                            </div>
+                        </div>
+
+                        <div class="color-controls">
+                            <div class="color-group">
+                                <label for="text-color" class="color-label">Text Color</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="text-color" value="#ffffff" class="color-picker">
+                                    <span class="color-value">#ffffff</span>
+                                </div>
+                            </div>
+                            <div class="color-group">
+                                <label for="border-color" class="color-label">Border Color</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="border-color" value="#000000" class="color-picker">
+                                    <span class="color-value">#000000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Elements List -->
+            <section class="card text-list-card">
+                <div class="card-header">
+                    <h2 class="card-title">Text Elements</h2>
+                    <span class="element-count" id="element-count">0 elements</span>
+                </div>
+                <div class="card-body">
+                    <ul id="text-list" class="text-list">
+                        <li class="empty-state">
+                            <span class="empty-icon">✏️</span>
+                            <p class="empty-text">No text elements yet. Add some text to get started!</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Download Section -->
+            <section class="download-section">
+                <button id="download-btn" class="btn btn-download">
+                    <span class="download-icon">⬇️</span>
+                    <span>Download Meme</span>
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
